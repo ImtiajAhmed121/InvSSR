@@ -1,0 +1,122 @@
+﻿@page "/categories"
+@using Domain
+@using Blazorise
+@using Blazorise.DataGrid
+@inject IMessageService MessageService
+@using Blazorise.Components
+
+
+@rendermode InteractiveServer
+
+<Button Clicked="@AddCategory" Color="Color.Success" Class="mb-3">
+    Add Category
+</Button>
+
+<DataGrid TItem="Category"
+          @ref="_GridRef"
+          Data="@Categories"
+          Responsive
+          Virtualize
+          Class="common-tbl"
+          VirtualizeOptions="@(new() { DataGridHeight = "280px" })">
+
+    <DataGridColumn TItem="Category" Caption="Id" Field="Id" />
+    <DataGridColumn TItem="Category" Caption="Category Name" Field="Name" />
+    <DataGridColumn TItem="Category" Caption="Person Name" Field="PersonName" />
+    <DataGridColumn TItem="Category" Caption="Email" Field="Email" />
+    <DataGridColumn TItem="Category" Caption="Activity">
+        <DisplayTemplate>
+            @(context.IsActive ? "Active" : "Inactive")
+        </DisplayTemplate>
+    </DataGridColumn>
+    <DataGridColumn TItem="Category" Caption="Favorite Color" Field="FavoriteColor" />
+
+
+    <DataGridColumn Caption="Actions">
+        <DisplayTemplate>
+            <Buttons>
+                <Button Color="Color.Primary" Clicked="@(() => EditCategory(context))">
+                    <Icon Name="IconName.Edit" />
+                </Button>
+
+                <Button Color="Color.Danger" Clicked="@(() => ConfirmDeleteCategory(context))">
+                    <Icon Name="IconName.Delete" />
+                </Button>
+            </Buttons>
+        </DisplayTemplate>
+    </DataGridColumn>
+</DataGrid>
+
+<Modal @ref="modalRef">
+    <ModalContent Centered>
+        <ModalHeader>
+            <ModalTitle>@(category == null ? "Add Category" : "Edit Category")</ModalTitle>
+            <CloseButton Clicked="@HideModal" />
+        </ModalHeader>
+
+        <ModalBody>
+            <Field>
+                <FieldLabel>Category Name</FieldLabel>
+                <Validation Validator="ValidationRule.IsNotEmpty">
+                    <TextEdit @bind-Text="CategoryName" Placeholder="Enter Category name...">
+                        <Feedback>
+                            <ValidationNone>Please enter the category name.</ValidationNone>
+                            <ValidationSuccess>Name is good.</ValidationSuccess>
+                            <ValidationError>Enter valid category name!</ValidationError>
+                        </Feedback>
+                    </TextEdit>
+                </Validation>
+            </Field>
+
+            <Field>
+                <FieldLabel>Person Name</FieldLabel>
+                <Validation Validator="ValidationRule.IsNotEmpty">
+                    <TextEdit @bind-Text="PersonName" Placeholder="Enter person name...">
+                        <Feedback>
+                            <ValidationNone>Please enter the name.</ValidationNone>
+                            <ValidationSuccess>Name is good.</ValidationSuccess>
+                            <ValidationError>Enter valid name!</ValidationError>
+                        </Feedback>
+                    </TextEdit>
+                </Validation>
+            </Field>
+
+            <Field>
+                <FieldLabel>Email</FieldLabel>
+                <Validation Validator="ValidateEmail">
+                    <TextEdit @bind-Text="Email" Placeholder="Enter email...">
+                        <Feedback>
+                            <ValidationNone>Please enter the email.</ValidationNone>
+                            <ValidationSuccess>Email is good.</ValidationSuccess>
+                            <ValidationError>Enter valid email!</ValidationError>
+                        </Feedback>
+                    </TextEdit>
+                </Validation>
+            </Field>
+
+            <Field>
+                <FieldBody>
+                    <Switch TValue="bool" @bind-Checked="enabled">Active</Switch>
+                </FieldBody>
+            </Field>
+
+            <Field>
+                <FieldLabel>Favorite Color</FieldLabel>
+                <RadioGroup TValue="string"
+                            Name="colors"
+                            CheckedValue="@SelectedColor"
+                            CheckedValueChanged="@OnCheckedValueChanged">
+                    <Radio Value="@("red")">Red</Radio>
+                    <Radio Value="@("green")">Green</Radio>
+                    <Radio Value="@("blue")">Blue</Radio>
+                </RadioGroup>
+            </Field>
+
+        </ModalBody>
+      
+        <ModalFooter>
+            <Button Color="Color.Secondary" Clicked="@HideModal">Close</Button>
+            <Button Color="Color.Primary" Clicked="@SaveCategory">Save Changes</Button>
+        </ModalFooter>
+    </ModalContent>
+</Modal>

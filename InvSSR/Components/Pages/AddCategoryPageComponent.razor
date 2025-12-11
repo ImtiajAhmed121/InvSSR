@@ -1,0 +1,69 @@
+﻿@page "/categories-add"
+@page "/categories-add/{CategoryId:int}"
+
+@rendermode InteractiveServer
+
+@* <Card Padding="Padding.Is4">
+    <h3>Add Category</h3>
+    <Row>
+        <Field ColumnSize="ColumnSize.Is6">
+            <FieldLabel>Category Name</FieldLabel>
+            <FieldBody>
+                <TextEdit @bind-Text="@CategoryName"></TextEdit>
+            </FieldBody>
+        </Field>
+    </Row>
+    <Row>
+        <Field>
+            <FieldBody>
+                <Button Clicked=@SaveCategory Color="Color.Primary">Save</Button>
+            </FieldBody>
+        </Field>
+    </Row>
+</Card> *@
+
+<Button Color="Color.Primary" Clicked="@ShowModal">Add Category</Button>
+
+<Modal @ref="modalRef">
+    <ModalContent Centered>
+        <ModalHeader>
+            <ModalTitle>Add Category</ModalTitle>
+            <CloseButton />
+        </ModalHeader>
+        <ModalBody>
+            <Field>
+                <FieldLabel>Catagory Name</FieldLabel>
+                <TextEdit @bind-Text="@CategoryName" Placeholder="Enter Category name..." ></TextEdit>
+            </Field>
+
+           
+            <Field>
+                <FieldLabel>Catagory</FieldLabel>
+                <TextEdit @bind-Text="@CategoryName" Placeholder="Enter Category name..."></TextEdit>
+            </Field> 
+
+        </ModalBody>
+        
+        <ModalFooter>
+            <Button Color="Color.Secondary" Clicked="@HideModal">Close</Button>
+            <Button Color="Color.Primary" Clicked="@SaveCategory">Save Changes</Button>
+        </ModalFooter>
+    </ModalContent>
+</Modal>
+@code {
+    // reference to the modal component
+    private Modal modalRef;
+
+    private Task ShowModal()
+    {
+        return modalRef.Show();
+    }
+
+    private Task HideModal()
+    {
+        return modalRef.Hide();
+    }
+
+    //private Task ShowModal() => modalRef.Show();
+
+}

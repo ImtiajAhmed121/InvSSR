@@ -1,0 +1,43 @@
+﻿
+@page "/products"
+@using Domain
+
+@rendermode InteractiveServer
+
+<Button Clicked=@AddProduct Color="Color.Success">Add Product</Button>
+
+<DataGrid TItem="Product" 
+          Data="@Products"
+          Responsive
+          Virtualize
+          Class="common-tbl"
+          VirtualizeOptions="@(new() { DataGridHeight = "280px"})">
+    <DataGridColumn TItem="Product" Caption="Id" Field="Id" />
+    <DataGridColumn TItem="Product" Caption="Product" Field="Name" />
+    <DataGridColumn TItem="Product" Caption="Manufacture Company" Field="ManufcatureCompany" />
+    <DataGridColumn TItem="Product" Caption="Expire Date" Field="ExpireDate" />
+
+
+    <DataGridColumn Caption="Actions">
+        <DisplayTemplate>
+            @if (context.IsActive)
+            {
+                <Span>Active</Span>
+            }
+            else
+            {
+                <Span>Inactive</Span>
+            }
+        </DisplayTemplate>
+    </DataGridColumn>
+
+    <DataGridColumn TItem="Product" Caption="Rate" Field="Rate" />
+    <DataGridColumn Caption="Actions">
+        <DisplayTemplate>
+            <Buttons>
+                <Button Clicked="@(() => EditProduct(context))"><Icon Name="IconName.Edit" /></Button>
+                <Button Clicked="@(() => DeleteProduct(context))"><Icon Name="IconName.Delete" /></Button>
+            </Buttons>
+        </DisplayTemplate>
+    </DataGridColumn>
+</DataGrid>

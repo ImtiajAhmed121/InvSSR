@@ -1,0 +1,80 @@
+﻿@page "/products-add"
+@page "/products-add/{ProductId:int}"
+@rendermode InteractiveServer
+
+<Card Padding="Padding.Is4">
+    <h3>Add Product</h3>
+    <Row>
+        <Field ColumnSize="ColumnSize.Is6">
+            <FieldLabel>Product Name</FieldLabel>
+            <FieldBody>
+                <TextEdit @bind-Text="@ProductName"></TextEdit>
+            </FieldBody>
+        </Field>
+
+        <Field ColumnSize="ColumnSize.Is6">
+            <FieldLabel>Category</FieldLabel>
+            <FieldBody>
+                <Select TValue="string" @bind-SelectedValue="@category">
+                    @foreach (var item in categories)
+                    {
+                        <SelectItem TValue="string" Value="@item.Name">@item.Name</SelectItem>
+                    }
+                </Select>
+            </FieldBody>
+        </Field>
+
+        <Field ColumnSize="ColumnSize.Is6">
+            <FieldLabel>Category Model </FieldLabel>
+            <FieldBody>
+                <Select TValue="string" @bind-SelectedValue="@categoryModel">
+                    @foreach (var item in categories)
+                    {
+                        <SelectItem TValue="string" Value="@item.Name">@item.Name</SelectItem>
+                    }
+                </Select>
+            </FieldBody>
+        </Field>
+
+
+        <Field ColumnSize="ColumnSize.Is6">
+            <FieldLabel>Manufacture Company</FieldLabel>
+            <FieldBody>
+                <Select TValue="string" @bind-SelectedValue="@ManufactureCompany">
+                    @foreach(var item in countries)
+                    {
+                        <SelectItem TValue="string" Value="@item">@item</SelectItem>
+                    }
+                </Select>
+            </FieldBody>
+        </Field>
+
+        <Field ColumnSize="ColumnSize.Is6">
+            <FieldLabel>Expire Date</FieldLabel>
+            <FieldBody>
+                <DateEdit TValue="DateTime" @bind-Date="ExpireDate"></DateEdit>
+            </FieldBody>
+        </Field>
+
+        <Field ColumnSize="ColumnSize.Is6">
+            <FieldBody>
+                <Check TValue="bool" @bind-Checked="IsActive">Is Active</Check>
+            </FieldBody>
+        </Field>
+
+        <Field ColumnSize="ColumnSize.Is6">
+            <FieldLabel>Rate</FieldLabel>
+            <FieldBody>
+                <NumericEdit TValue="double" @bind-Value="ProductRate"></NumericEdit>
+            </FieldBody>
+        </Field>
+
+    </Row>
+    <Row>
+        <Field>
+            <FieldBody>
+                <Button Clicked=@SaveProduct Color="Color.Primary">Save</Button>
+            </FieldBody>
+        </Field>
+    </Row>
+</Card>
